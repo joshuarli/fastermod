@@ -601,6 +601,7 @@ fn review_on_a_narrow_terminal_still_prints_the_changed_lines() {
         });
     }
     let mut child = command.spawn().unwrap();
+    drop(command);
     let screen = std::thread::spawn(move || {
         let mut bytes = Vec::new();
         let mut chunk = [0u8; 4096];
