@@ -32,6 +32,8 @@ def untested(pending):
 def classify(path, status, config):
     if path in GATE:
         return 'gate'
+    if path.startswith('.github/workflows/'):
+        return 'irrelevant'
     if path.startswith(('tests/support/', 'tests/fixtures/', 'fixtures/')):
         return 'fixtures'
     if path.startswith('tests/'):
